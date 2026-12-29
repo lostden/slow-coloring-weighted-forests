@@ -1,0 +1,626 @@
+% XeLaTeX with Times New Roman, or pdfLaTeX.
+\documentclass[12pt,reqno,a4paper]{amsart}
+\usepackage{amsmath,amssymb,iftex,booktabs,pict2e}
+\usepackage[a4paper,textwidth=155mm,textheight=238mm,centering]{geometry}
+\ifXeTeX
+  \usepackage[no-math]{fontspec}
+  \IfFontExistsTF{Times New Roman}{
+    \setmainfont{Times New Roman}[SmallCapsFont={Times New Roman Bold}]}{}
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage{mathptmx}
+\fi
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Weighted slow coloring of forests},
+ pdfauthor={Manas Agarwal (project director)},pdfsubject={Graph coloring games}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\sm}{\smallsetminus}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\rt}{\mathcal R}
+\newcommand{\ch}{\mathcal B}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\z}{\varnothing}
+\newcommand{\call}[1]{\texttt{#1}}
+\begin{document}
+\title[Weighted slow coloring of forests]{Weighted slow coloring of forests}
+\author[Manas Agarwal]{Manas Agarwal\quad\textnormal{(project director)}}
+\address{Independent researcher, United States}
+\email{2manasagarwal@gmail.com}
+\date{29 December 2026}
+\subjclass[2020]{Primary 05C57, Secondary 05C05, 05C15}
+\keywords{slow coloring, weighted tree, sum-color cost, extremal graph theory, stability}
+\thanks{Manas Agarwal directed the project. OpenAI Codex developed the proofs,
+wrote the Lean formalization and drafted the manuscript. See the final section.}
+
+\begin{abstract}
+In the slow-coloring game with positive vertex weights, let $E$ be the
+optimal score in excess of the total weight $W$. Root each component of
+a forest and let $R$ be the total weight of the roots. We prove
+$E\le (3-\sqrt5)(W-R/2)$, with best possible constant even on paths.
+We also characterize equality in $E\le W-R$. Each vertex must weigh
+at least as much as its children and grandchildren together. The sum
+of the local violations determines the shortfall from equality within
+a factor of sixteen. We give a procedure for decreasing weights to
+achieve equality while keeping all root weights fixed. Fibonacci paths
+give a sharp finite bound on $W/R$ at equality. Trees of maximum degree three
+give $E/W\ge 3/4-o(1)$.
+\end{abstract}
+\maketitle
+
+\section{A weighted path and two bounds}
+
+Put weights $1,1,2,2,1,1$ on six consecutive vertices of a path.
+In the first round Lister offers the two middle vertices. Painter
+must take one. Lister can now play on the two remaining paths in turn.
+The smaller one has weights $1,1$ and the larger one has weights $2,1,1$.
+On the latter, offer the first two vertices and, if the first is taken,
+offer the last two together. Counting only the weight offered and
+left behind each round, Lister earns at least $2+1+2=5$.
+Adding back the weight of each vertex when taken gives a score of
+at least $13$ on total weight $8$.
+
+This exceeds the ratio $3/2$ for trees with unit weights.
+In the slow-coloring game of Mahoney, Puleo and West~\cite{MPW},
+Lister marks a nonempty set $M$ of the remaining vertices and Painter
+gives a new color to a nonempty independent set $I\subseteq M$.
+The vertices of $I$ leave the game. Lister maximizes the total score
+and Painter minimizes it. The original score for a round is $|M|$.
+We use $w(M)=\sum_{v\in M}w_v$ for positive real vertex weights.
+The optimal score, or weighted sum-color cost, is denoted by $\sigma$.
+
+Mahoney, Puleo and West~\cite[Theorem~4.1]{MPW} proved the upper
+bound $\lfloor 3n/2\rfloor$ for an $n$-vertex tree with unit weights.
+Puleo and West~\cite[Theorems~1.2 and~1.3]{PW} gave a linear-time
+algorithm on forests and characterized the forests attaining that
+bound. A companion preprint~\cite{W} studies when the weighted
+score agrees with the weighted chromatic sum on every induced
+subgraph. Here we ask how large the weighted score can be even
+on trees and how the distribution of the weights affects it.
+
+Let $S$ be a finite forest with each tree rooted. Write $\rt$ for its
+root set. Put $W=w(S)$, $R=w(\rt)$ and $E=\sigma-W$.
+We identify a forest with its vertex set when taking induced subgraphs.
+For a smaller position the parent of a surviving vertex is retained
+if present. All vertices without a parent are roots.
+The results hold for every rooting. Choosing a heaviest vertex of
+each component as its root minimizes the right side of~\eqref{joint}.
+
+\begin{theorem}\label{main}
+Put $q=(3-\sqrt5)/2$. Every positively weighted forest satisfies
+\begin{equation}\label{joint}
+ E\le \min\{W-R,\ q(2W-R)\}.
+\end{equation}
+The coefficient $q$ cannot be reduced, even on paths.
+More generally, for real $a,b$ with $a\ge 2q$, the bound
+$E\le aW-bR$ holds for every rooted forest if and only if
+\[
+ b\le a \qquad\text{and}\qquad
+ 1-a\le q(1-b)\ \text{ whenever }a\le 1 .
+\]
+For every $a<3/4$ and every real $b$, the bound fails on some tree
+of maximum degree at most three.
+\end{theorem}
+
+Which weightings attain $E=W-R$? Write $s_x$ and $t_x$ for
+the weight of the children and of the grandchildren of $x$,
+respectively. With $d_+=\max(0,d)$ put
+\[
+ \delta_x=\pos{s_x+t_x-w_x},\qquad K=\sum_{x\in S}\delta_x,\qquad
+ C=W-R-E.
+\]
+Thus $K$ can be read from two generations at each vertex, whereas
+$C$ involves the value of the game.
+
+\begin{theorem}\label{stable}
+Every positively weighted rooted forest satisfies
+\begin{equation}\label{compare}
+ K/16\le C\le K.
+\end{equation}
+In particular $E=W-R$ if and only if
+\begin{equation}\label{cover}
+ w_x\ge s_x+t_x \qquad(x\in S).
+\end{equation}
+No factor less than four can replace sixteen in~\eqref{compare}.
+There exist positive weights $v_x\le w_x$ satisfying~\eqref{cover}
+for the new weights, with $v_x=w_x$ on $\rt$ and
+\[
+ C\le \sum_x(w_x-v_x)\le 2K\le32C .
+\]
+The first inequality holds for every such decrease, even if the
+root weights can change.
+\end{theorem}
+
+For the six-vertex path, root at either middle vertex. Then $W-R=6$
+and~\eqref{cover} fails. The score is integral, so the opening
+strategy gives the exact value $13$.
+
+Write $F_0=0$, $F_1=1$ and $F_{n+2}=F_{n+1}+F_n$. Put
+$T_n=F_1+\cdots+F_n=F_{n+2}-1$.
+
+\begin{theorem}\label{fib}
+For a forest on $n\ge1$ vertices,
+\[
+ W\le \frac{T_n}{F_n}R+\min\{2K,32C\}.
+\]
+For every $n$ the path weighted $F_n,F_{n-1},\ldots,F_1$ from its root
+has $C=0$ and attains the bound.
+\end{theorem}
+
+In particular the two terms of~\eqref{joint} meet asymptotically
+on these paths, since $F_n/T_n\to q$. The proof of the second
+term uses three estimates for two possible replies. The proof of
+stability also compares replies, but needs to keep track of which
+marked vertices have an unmarked root as parent.
+
+\section{Removing roots}\label{strategy}
+
+Write $E(S)$ when the position needs to be specified. Since each
+vertex contributes once on its removal, $E(\z)=0$ and
+\begin{equation}\label{game}
+ E(S)=\max_{\z\ne M\subseteq S}\ \min_{\substack{\z\ne I\subseteq M\\ I\ {\rm independent}}}
+       \{w(M\sm I)+E(S\sm I)\}.
+\end{equation}
+This determines the value by induction. In particular $E$ is
+nondecreasing in the weights, by the same recurrence. It is also
+nondecreasing under inclusion of positions, since Lister can play
+on a subset first. More generally, for disjoint subsets $A,B$ of $S$,
+\begin{equation}\label{serial}
+ E(S)\ge E(A)+E(B)
+\end{equation}
+by playing on them in turn, as in~\cite[Observation~1.3]{MPW}.
+Edges between the sets do not interfere with this strategy.
+
+Write $\ch(X)$ for the set of children of vertices in $X$ in the
+current position. When Painter removes an independent set $I$,
+the new roots are precisely the disjoint union of $\rt\sm I$ and
+$\ch(I)$. Every child of a removed vertex survives the round.
+
+\begin{lemma}\label{peel}
+For $X\subseteq \rt$,
+\[
+ E(S)\le E(S\sm X)+w(\ch(X)).
+\]
+Consequently $E(S)\le W-R$.
+\end{lemma}
+
+\begin{proof}
+Painter runs an optimal strategy on $S\sm X$. In each round take
+all marked members of $X$ and omit their children from the mark
+sent to the strategy. Skip the simulated round if that mark is
+empty. Its reply is compatible with the roots just taken.
+The only extra charges in~\eqref{game} come from the omitted
+children. Each has just one parent and is omitted at most once.
+This proves the lemma's first assertion. Now remove the entire
+root set and iterate. Each nonroot is charged once.
+\end{proof}
+
+\section{The root correction}\label{gold}
+
+We prove $D(S)=2qW-E(S)\ge qR$ by induction on $|S|$.
+The claim is immediate for the empty position. For any smaller
+position $T$ we have the induction bound and, for any subset $X$
+of its roots, the estimate
+\begin{equation}\label{boost}
+ D(T)\ge q\,w(\rt_T\sm X)+2q\,w(X)-(1-q)w(\ch_T(X)).
+\end{equation}
+Indeed, apply Lemma~\ref{peel} on $T$ and use induction on $T\sm X$,
+whose roots include all of $\ch_T(X)$.
+
+Fix an optimal mark $M$ in~\eqref{game}. For every nonempty
+independent reply $I$ we have
+\begin{equation}\label{reply}
+ D(S)\ge 2q\,w(I)-w(M\sm I)+D(S\sm I).
+\end{equation}
+Split the forest induced by $M$ into its two parity classes $A,B$,
+starting in $A$ at every vertex with no parent in $M$. Each vertex
+of $B$ has a parent in $A$. If $B$ is empty, take $I=A=M$
+in~\eqref{reply}. The surviving roots weigh at least $R-w(M)$,
+so induction gives the claim.
+
+Otherwise write $a=w(A)$, $b=w(B)$ and put
+\[
+ H=\rt\cap A,\quad h=w(H),\quad o=R-h,\qquad
+ u=w(\ch(A)\sm B),\quad v=w(\ch(B)\sm A).
+\]
+Keeping track of the new roots gives three bounds for the two replies.
+\begin{align}
+ D(S)&\ge 2qa-b+q(o+u+b),\label{one}\\
+ D(S)&\ge 2qa-b+q(o+u)+2qb-(1-q)v,\label{two}\\
+ D(S)&\ge 2qb-a+q(o+v)+2qh-(1-q)u.\label{three}
+\end{align}
+For~\eqref{one} take $A$ and use induction. For~\eqref{two} take
+$A$ again, then apply~\eqref{boost} to the newly exposed roots $B$.
+Their surviving children have weight $v$. For~\eqref{three} take $B$,
+then apply~\eqref{boost} to $H$. The remaining children of $H$ weigh
+at most $u$, and the other roots in $S\sm B$ weigh at least $o+v$.
+
+Average~\eqref{one}--\eqref{three} with coefficients $q,1-2q,q$.
+The coefficients of $b,u,v$ vanish by $q^2-3q+1=0$.
+We obtain
+\[
+ D(S)\ge q(o+h)+q(1-2q)(a-h)\ge qR.
+\]
+This proves~\eqref{joint}. The paths in Section~\ref{levels} will
+show why this value of $q$ is forced.
+
+\section{How much equality costs}\label{local}
+
+We first show $C\le K$ by induction. Choose a root $x$ and mark
+it with all its children $Y$. Put $S'=S\sm\{x\}$ and $S''=S'\sm Y$.
+If Painter takes $x$, every child stays and Lister earns $s_x+E(S')$
+in excess. Otherwise Lister earns at least $w_x+E(S'')$ by
+monotonicity. On passing to $S'$ the quantity $W-R$ drops by
+$s_x$, and on passing to $S''$ it drops by another $t_x$.
+Thus
+\[
+ C(S)\le \max\{C(S'),\, C(S'')+s_x+t_x-w_x\}.
+\]
+Removing roots leaves the local violations at all surviving vertices
+unchanged. Both smaller positions have $K$ at most $K(S)-\delta_x$,
+which finishes the induction with the empty forest as base.
+
+For the reverse inequality define
+\[
+ e_x=\pos{s_x-w_x},\quad p_x=\delta_x+e_x,\quad
+ p(X)=\sum_{x\in X}p_x,\qquad L=K+p(\rt).
+\]
+In particular $p_x\ge 2(s_x-w_x)$ and $p_x\ge\delta_x$.
+The extra terms on the roots account for changes two levels down.
+
+\begin{lemma}\label{loss}
+If $I$ is independent and contains no root, then
+\[
+ L(S)-L(S\sm I)\le 4\big(w(I)+w(\ch(I))\big).
+\]
+\end{lemma}
+
+\begin{proof}
+It suffices to delete one vertex $x$ of $I$ at a time.
+The others keep their parents and children. Write $w=w_x$ and
+$s=s_x$. The loss in the $\delta$ terms of the surviving vertices
+is at most $2w+s$. The parent loses $w+s$ from its two generations
+and the grandparent, if present, loses $w$. The old roots lose
+at most $2w+s$ in their $p$ terms, since at most one of the parent
+and grandparent is a root.
+
+Finally the children of $x$ become roots. Their new $p$ terms
+sum to at least $\max\{0,2(t_x-s)\}$. Since
+$\delta_x\le s+t_x\le2s+\max\{0,2(t_x-s)\}$, discarding $x$ itself
+costs at most $2s$ after this gain. Adding gives $4w+4s$.
+\end{proof}
+
+\subsection*{A stronger induction}
+For a mark $M$ put $N=M\cap\ch(\rt\sm M)$. We will prove
+$16C\ge L$ together with the following assertion. For every
+$M\subseteq S$ there is an independent $I\subseteq M$ with
+\begin{equation}\label{claim}
+ 16\,\Gamma(S,M,I)\ge L+4w(N),\qquad
+ \Gamma(S,M,I)=W-R-w(M\sm I)-E(S\sm I).
+\end{equation}
+Here the mark and the set $I$ are allowed to be empty. This convention
+lets us apply induction inside a larger move. To see that it
+suffices to prove~\eqref{claim} for nonempty marks, apply it
+to an optimal mark. Then $\Gamma(S,M,I)\le C$ by~\eqref{game} for
+nonempty $I$, and also for $I=\z$ since $\Gamma=C-w(M)$ in that case.
+This gives $16C\ge L$, which in turn gives~\eqref{claim} for the
+empty mark. The empty position satisfies both assertions.
+
+\subsection*{No root marked}
+Use the parity classes $A,B$ of Section~\ref{gold}, with weights $a,b$.
+All of $N$ lies in $A$. For a nonempty independent reply $I$,
+the smaller position satisfies $16C(S\sm I)\ge L(S\sm I)$.
+As $W-R$ drops by $w(I)+w(\ch(I))$, Lemma~\ref{loss} gives
+\[
+ 16\Gamma(S,M,I)-L\ge 12\big(w(I)+w(\ch(I))\big)-16w(M\sm I).
+\]
+Taking $A$ yields at least $12a-4b$ on the right since
+$B\subseteq\ch(A)$. If $B=\z$ this suffices. Otherwise taking $B$
+yields at least $12b-16a$. The weighted average with coefficients
+$3/4,1/4$ is $5a\ge4w(N)$, so one choice works.
+
+\subsection*{A root marked}
+Fix a marked root $x$ of weight $r$. Split its children into the
+marked set $J$ and the unmarked set $U$. Use the notation
+\[
+ \begin{array}{c|ccc}
+   &\text{weight}&\text{weight of children}&\text{sum of }p_y\\ \hline
+   J&j&k&\alpha\\
+   U&u&h&\beta
+ \end{array}
+ \qquad z=w(M\cap\ch(J)).
+\]
+The contribution of $x$ to $L$ is
+$P=2\pos{j+u+k+h-r}+\pos{j+u-r}$.
+When $x$ leaves, $L$ becomes $L-P+\alpha+\beta$.
+We compare two constructions of $I$ by bounding
+$16\Gamma(S,M,I)-L-4w(N)$ from below.
+
+\emph{Take $x$.}
+Apply induction on $S\sm\{x\}$ to the mark $M\sm(\{x\}\cup J)$
+and adjoin $x$ to the resulting set. No child of $x$ is taken.
+The drop in $W-R$ is $j+u$ and the additional charge is $j$.
+The new set of marked children of unmarked roots contains $N$
+and, disjointly, all marked children of $J$. Thus the lower bound is
+\begin{equation}\label{optiona}
+ A_1=16u+4z+\alpha+\beta-P .
+\end{equation}
+
+\emph{Take $J$.}
+Temporarily delete $x$ and all of $J$. Omit from the remaining
+mark the children of $J$ and apply induction. Adjoin $J$ to the
+result. This set is independent and the old set $N$ is preserved
+in the induction step. The two deletions reduce $W-R$ by $j+u+k$
+and $L$ by at most $P-\alpha-\beta+2\alpha$, since each $y\in J$
+contributes $\delta_y+p_y\le2p_y$ after $x$ leaves. The additional
+charge is $r+z$. After the reply we must also put $x$ back in
+the position. By Lemma~\ref{peel} this increases the remaining
+excess by at most $u$. The resulting lower bound is
+\begin{equation}\label{optionb}
+ A_2=16(j+k-r-z)+\beta-\alpha-P .
+\end{equation}
+
+To finish, write $d=j+u+k-r$. If $d\le0$ then $P\le2h$ and
+$\beta\ge2(h-u)$, so $A_1\ge0$. If $d>0$ then $P\le3d+2h$ and
+\[
+ 13A_1+3A_2=160u+4z+48d+10\alpha+16\beta-16P
+ \ge128u+4z+10\alpha\ge0 .
+\]
+This proves~\eqref{claim} in the last case, completing the induction.
+Since $L\ge K$, we have~\eqref{compare}. The characterization of
+equality follows by setting $C=0$.
+
+\section{Decreasing the weights}\label{repair}
+
+Here is a single pass from the roots to the leaves that enforces
+\eqref{cover}. Give each root the reduction fraction $u_x=0$.
+At a vertex $x$ set $d_x=s_x+t_x$ using the original weights and put
+\[
+ z_x=\begin{cases}
+ u_x,&d_x\le w_x,\\[2pt]
+ u_x+(1-u_x)\delta_x/d_x,&d_x>w_x .
+ \end{cases}
+\]
+Give each child $y$ of $x$ the fraction $u_y=z_x$.
+We have $0\le u_x\le z_x<1$. Set $v_x=(1-u_x)w_x$.
+The children and grandchildren of $x$ all lose at least the fraction
+$z_x$, so their combined new weight is at most
+$(1-z_x)d_x\le (1-u_x)w_x=v_x$.
+
+To count the total loss $\ell=\sum_x u_xw_x$, note that
+\[
+ z_x(s_x+t_x)\le u_xw_x+\delta_x,\qquad
+ (z_x-u_x)s_x\le\delta_x.
+\]
+Both follow directly from the formula for $z_x$. Summing by parents gives
+$\sum_x z_xs_x=\ell$ and $\sum_x z_xt_x=\sum_x u_xs_x$.
+Thus the first inequality gives $\sum_x u_xs_x\le K$, and the
+second gives $\ell\le\sum_x u_xs_x+K\le2K$.
+
+Conversely, suppose any positive weighting $v\le w$ satisfies
+\eqref{cover} for $v$. Then $E_w\ge E_v=W_v-R_v$. Hence
+$C\le W-W_v-(R-R_v)\le W-W_v$. This proves the assertion on weight
+changes in Theorem~\ref{stable}.
+
+For example, on the opening path rooted at a middle vertex, the
+root has $s_x=3$ and $t_x=2$. It passes the fraction $3/5$ to
+its two children. There are no other violations, so every nonroot
+keeps $2/5$ of its original weight. Here $C=1$, $K=3$ and the
+total decrease is $18/5$.
+
+\section{Fibonacci paths and the affine bounds}\label{levels}
+
+Suppose first that~\eqref{cover} holds. Let $a_i$ be the weight of
+level $i$, with $a_0=R$ and $a_i=0$ for $i\ge n$. Summing over each
+level gives $a_i\ge a_{i+1}+a_{i+2}$. Set $b_i=a_i-a_{i+1}-a_{i+2}$.
+Starting at the last level and expanding backwards gives
+\[
+ a_i=\sum_{j=i}^{n-1} F_{j-i+1} b_j,\qquad
+ R=\sum_{j=0}^{n-1}F_{j+1}b_j,\qquad
+ W=\sum_{j=0}^{n-1}T_{j+1}b_j .
+\]
+The ratios $T_j/F_j$ are nondecreasing for $j\ge1$. Indeed,
+put $D_j=F_jT_{j+1}-F_{j+1}T_j$. The Fibonacci recurrence gives
+$D_{j+1}+D_j=F_{j+1}$. Starting at $D_0=0$, induction gives
+$0\le D_j\le F_{j+1}$. Since $b_j\ge0$ we obtain $F_n W\le T_n R$.
+For arbitrary weights apply this to the weighting in
+Section~\ref{repair}, which keeps $R$ fixed and loses at most
+$\min\{2K,32C\}$. The path of Theorem~\ref{fib} satisfies~\eqref{cover}
+and has $W=T_n$, $R=F_n$. This proves Theorem~\ref{fib}.
+
+On these paths $E=W-R$. Since $F_n/T_n\to q$, we have
+\[
+ \lim_{n\to\infty}\frac{E}{2W-R}=\frac{1-q}{2-q}=q .
+\]
+For example, the first limit follows by observing that
+$F_{n+1}-qF_{n+3}=(q-1)(F_n-qF_{n+2})$. Thus $q$ is sharp.
+If $E\le aW-bR$ is universal, a single vertex gives $b\le a$
+and the paths give $1-a\le q(1-b)$ by taking the limit.
+Conversely, when $2q\le a\le1$ interpolate the two bounds
+in~\eqref{joint} with weight $(1-a)/(1-2q)$ on the second.
+This gives $b=1-(1-a)/q$, which suffices. For $a\ge1$ use
+$E\le W-R\le a(W-R)$.
+
+\section{An obstruction of maximum degree three}\label{binary}
+
+Let $B_0$ be a single edge with both endpoints of weight one,
+rooted at one endpoint. To construct $B_{n+1}$ take a new edge
+$xy$ with both weights one. Attach a copy of $B_n$ to each endpoint
+by a single edge to the root of the copy, halving all weights in
+both copies. Root the new tree at $x$. See Figure~\ref{fig}.
+Every vertex has degree at most three. Each step increases the
+total weight by two, so $W(B_n)=2n+2$ and $R(B_n)=1$.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(360,106)(0,-5)
+\linethickness{0.6pt}
+\Line(135,82)(225,82)
+\Line(71,47)(119,47)
+\Line(241,47)(289,47)
+\Line(17,12)(49,12)
+\Line(98,12)(130,12)
+\Line(230,12)(262,12)
+\Line(311,12)(343,12)
+\Line(135,82)(119,47)
+\Line(225,82)(241,47)
+\Line(71,47)(49,12)
+\Line(119,47)(130,12)
+\Line(241,47)(230,12)
+\Line(289,47)(311,12)
+\put(135,82){\circle*{4.8}}
+\put(135,93){\makebox(0,0){$4$}}
+\put(225,82){\circle*{4.8}}
+\put(225,93){\makebox(0,0){$4$}}
+\put(71,47){\circle*{4.8}}
+\put(71,58){\makebox(0,0){$2$}}
+\put(119,47){\circle*{4.8}}
+\put(113,58){\makebox(0,0){$2$}}
+\put(241,47){\circle*{4.8}}
+\put(247,58){\makebox(0,0){$2$}}
+\put(289,47){\circle*{4.8}}
+\put(289,58){\makebox(0,0){$2$}}
+\put(17,12){\circle*{4.8}}
+\put(17,2){\makebox(0,0){$1$}}
+\put(49,12){\circle*{4.8}}
+\put(49,2){\makebox(0,0){$1$}}
+\put(98,12){\circle*{4.8}}
+\put(98,2){\makebox(0,0){$1$}}
+\put(130,12){\circle*{4.8}}
+\put(130,2){\makebox(0,0){$1$}}
+\put(230,12){\circle*{4.8}}
+\put(230,2){\makebox(0,0){$1$}}
+\put(262,12){\circle*{4.8}}
+\put(262,2){\makebox(0,0){$1$}}
+\put(311,12){\circle*{4.8}}
+\put(311,2){\makebox(0,0){$1$}}
+\put(343,12){\circle*{4.8}}
+\put(343,2){\makebox(0,0){$1$}}
+\end{picture}
+\caption{The tree $B_2$ with all weights multiplied by four.
+Lister starts on the top edge.}\label{fig}
+\end{figure}
+
+We claim that for either endpoint $x$ of the top edge
+\begin{equation}\label{recursive}
+ E(B_n)\ge 1+\tfrac32 n,\qquad E(B_n\sm\{x\})\ge \tfrac32 n .
+\end{equation}
+Both assertions hold at $n=0$. In $B_{n+1}\sm\{x\}$, Lister
+can play separately on the detached copy and on the other copy
+together with $y$. The detached copy gives at least $(1+3n/2)/2$
+since a common scaling of the weights scales the value.
+On the other side mark $y$ with the adjacent root of weight $1/2$.
+If Painter takes $y$, Lister earns $1/2$ plus the value of the copy.
+If Painter takes the root of the copy, Lister earns one plus at
+least the value of the copy without its root. In either case the
+second side gives at least $(2+3n/2)/2$. The sum is $3(n+1)/2$.
+Starting with the edge $xy$ on the full tree gives one more, proving
+\eqref{recursive}.
+
+If $E\le aW-bR$ holds on these trees, then
+$1+3n/2\le a(2n+2)-b$ for all $n$, so $a\ge3/4$.
+This proves the last assertion of Theorem~\ref{main}.
+The same trees give the remaining assertion of Theorem~\ref{stable}.
+In any rooted forest,
+\begin{equation}\label{lower}
+ K\ge\sum_x(s_x+t_x-w_x)=W-2R-w(\ch(\rt)),
+\end{equation}
+since a nonroot contributes once as a child and a vertex at depth
+at least two contributes once more as a grandchild.
+On $B_n$ we have $w(\ch(\rt))\le3/2$, so $K\ge2n-3/2$,
+whereas~\eqref{recursive} gives $C\le n/2$.
+Thus any uniform factor in $K\le cC$ must satisfy $c\ge4$.
+
+\begin{corollary}\label{implication}
+If $K\le cC$ on every positively weighted rooted forest for some
+$c>0$, then $E\le(1-1/c)W$ on every such forest.
+\end{corollary}
+
+\begin{proof}
+Join all the roots to a new common parent and give that parent
+a parent of its own. Give each new vertex weight $\varepsilon>0$.
+The resulting tree has total weight $W+2\varepsilon$, root weight
+$\varepsilon$ and first level of weight $\varepsilon$.
+By~\eqref{lower} the new $K$ is at least $W-\varepsilon$.
+Lister can still earn the original excess $E$. The hypothesis gives
+$W-\varepsilon\le c(W+\varepsilon-E)$, and we let $\varepsilon$
+tend to zero.
+\end{proof}
+
+Is $E\le 3W/4$ always true? Can one always take $c=4$ in the
+stability bound? Corollary~\ref{implication} shows that an affirmative
+answer to the second question implies one to the first.
+
+\section{Verification and credits}
+
+\subsection*{Formal verification}
+The \href{https://github.com/lostden/slow-coloring-weighted-forests/tree/v1.0.0}{source archive}
+includes the Lean 4.35.0 proofs with Mathlib. A forest is encoded by
+a parent map on a finite position. The parent is either the vertex
+itself, absent from the position, or of strictly smaller rank.
+The inductive relation \call{Value} specifies both inequalities
+of~\eqref{game}. The declarations \call{has\_value},
+\call{unique\_value} and \call{value} identify the excess.
+The arguments for subsets, disjoint positions and restoring roots
+use \call{mono\_game}, \call{serial} and \call{peel}.
+
+The following declarations in \call{Grove} cover the main results.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Theorem~\ref{main} & \call{baseline}, \call{corrected}, \call{golden\_ratio}, \call{main\_bound}\\
+ & \call{sharp\_coefficient}, \call{affine\_criterion}, \call{uncorrected}\\
+Theorem~\ref{stable} & \call{star\_play}, \call{stability}, \call{saturation}, \call{repair}\\
+ & \call{cost\_lower}, \call{factor\_obstruction}\\
+Theorem~\ref{fib} & \call{finite\_bound}, \call{near\_bound}, \call{fib\_path}\\
+Section~\ref{binary} & \call{binary\_trees}, \call{factor\_implies\_bound}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The twenty-four public results use only propositional extensionality,
+classical choice and quotient soundness among Lean's standard axioms.
+
+As a separate check, \call{verify.py} computes scores by enumerating
+all legal marks and replies. On every unlabelled rooted tree through
+order six, we tested all weight vectors from $\{1,2,3\}$ in a fixed
+vertex order. Among the $17\,157$ cases there were $19$ with $C=0$.
+The largest $K/C$ for $C>0$ was $11/3$. These checks play no role
+in the proofs.
+
+\subsection*{Research process}
+Manas Agarwal set the research objective and directed the project.
+\mbox{OpenAI Codex} (GPT-6) selected the questions, searched the literature,
+developed the arguments, wrote the Lean proofs and the test program,
+and drafted the manuscript. The formal definitions of the weighted
+game and its value adapt material from~\cite{W}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{W}
+M.~Agarwal (project director), \emph{Weighted slow coloring and three
+forbidden induced subgraphs}, preprint and Lean formalization, 2026.
+\href{https://github.com/lostden/weighted-slow-coloring/releases/tag/v1.0.0}{Version 1.0.0}.
+
+\bibitem{MPW}
+T.~Mahoney, G.~J.~Puleo and D.~B.~West, Online sum-paintability:
+the slow-coloring game, \emph{Discrete Math.} \textbf{341} (2018),
+1084--1093. \href{https://doi.org/10.1016/j.disc.2018.01.001}{doi:10.1016/j.disc.2018.01.001}.
+Numbering follows the
+\href{https://dwest.web.illinois.edu/pubs/slowcol.pdf}{authors' manuscript}.
+
+\bibitem{PW}
+G.~J.~Puleo and D.~B.~West, Online sum-paintability:
+slow-coloring of trees, \emph{Discrete Appl. Math.} \textbf{262}
+(2019), 158--168.
+\href{https://doi.org/10.1016/j.dam.2019.02.003}{doi:10.1016/j.dam.2019.02.003}.
+Numbering follows the
+\href{https://dwest.web.illinois.edu/pubs/slotree.pdf}{authors' manuscript}.
+\end{thebibliography}
+\end{document}

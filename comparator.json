@@ -1,0 +1,36 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Grove.Extension",
+  "theorem_names": [
+    "Grove.has_value",
+    "Grove.unique_value",
+    "Grove.value",
+    "Grove.mono_game",
+    "Grove.serial",
+    "Grove.peel",
+    "Grove.baseline",
+    "Grove.corrected",
+    "Grove.star_play",
+    "Grove.stability",
+    "Grove.saturation",
+    "Grove.repair",
+    "Grove.cost_lower",
+    "Grove.finite_bound",
+    "Grove.near_bound",
+    "Grove.fib_path",
+    "Grove.golden_ratio",
+    "Grove.main_bound",
+    "Grove.sharp_coefficient",
+    "Grove.affine_criterion",
+    "Grove.binary_trees",
+    "Grove.uncorrected",
+    "Grove.factor_obstruction",
+    "Grove.factor_implies_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

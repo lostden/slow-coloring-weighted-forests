@@ -1,0 +1,22 @@
+{
+  "title": "Weighted slow coloring of forests",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Agarwal, Manas",
+      "affiliation": "Independent researcher, United States",
+      "orcid": "0009-0008-1841-3619"
+    }
+  ],
+  "description": "<p>Sharp root-weight bounds for weighted slow coloring on forests, a two-generation equality criterion, stability, a method of correcting weights and examples with Fibonacci weights. Includes the preprint and Lean 4 proofs.</p><p>Manas Agarwal directed the project. OpenAI Codex (GPT-6) developed the arguments, wrote the formal proofs and computer programs, and drafted the preprint.</p>",
+  "license": "Apache-2.0",
+  "keywords": [
+    "graph-theory",
+    "slow-coloring",
+    "combinatorial-games",
+    "trees",
+    "lean4",
+    "mathlib"
+  ],
+  "version": "1.0.0"
+}

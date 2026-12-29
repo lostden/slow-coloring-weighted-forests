@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Cite this version of the project. Manas Agarwal directed the project. OpenAI Codex developed the mathematics and wrote the proof files and manuscript."
+title: "Weighted slow coloring of forests"
+type: software
+authors:
+  - family-names: "Agarwal"
+    given-names: "Manas"
+    orcid: "https://orcid.org/0009-0008-1841-3619"
+version: "1.0.0"
+repository-code: "https://github.com/lostden/slow-coloring-weighted-forests"
+license: "Apache-2.0"
+abstract: "Sharp root-weight bounds for weighted slow coloring on forests, a two-generation equality criterion, stability, a method of correcting weights and examples with Fibonacci weights. Includes the preprint and Lean 4 proofs."

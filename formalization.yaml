@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Weighted slow coloring of forests"
+  description: >-
+    We study the excess of the weighted slow-coloring score over the total
+    weight of a rooted forest. A sharp upper bound involves the total
+    weight and the sum of the root weights. We give a local criterion
+    for equality in a second bound and quantitative estimates for the
+    shortfall, the cost of decreasing weights to attain equality and the
+    ratio of total weight to root weight. Paths with Fibonacci weights
+    and a sequence of binary trees supply lower bounds.
+  authors: ["Manas Agarwal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Manas Agarwal"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C57", "05C05", "05C15"]
+
+sources:
+  - title: "Weighted slow coloring of forests"
+    authors: ["Manas Agarwal"]
+    type: paper
+    id: "https://github.com/lostden/slow-coloring-weighted-forests/blob/main/paper/Grove.tex"
+    location: "Theorems 1 to 3, Lemma 4, Corollary 6 and Sections 2, 6 and 7"
+    relationship: formalizes
+    note: "The director and Codex are credited separately under automation."
+  - title: "Weighted slow coloring and three forbidden induced subgraphs"
+    authors: ["Manas Agarwal"]
+    type: paper
+    id: "https://github.com/lostden/weighted-slow-coloring/releases/tag/v1.0.0"
+    location: "Weighted.Basic and Weighted.Value"
+    relationship: adapts
+    note: "The definitions and recurrence proofs are adapted under Apache 2.0."
+  - title: "Online sum-paintability: The slow-coloring game"
+    authors: ["Thomas Mahoney", "Gregory J. Puleo", "Douglas B. West"]
+    type: paper
+    id: "https://doi.org/10.1016/j.disc.2018.01.001"
+    location: "Observation 1.3 and Theorem 4.1 in the authors' manuscript"
+    relationship: background
+  - title: "Online sum-paintability: Slow-coloring of trees"
+    authors: ["Gregory J. Puleo", "Douglas B. West"]
+    type: paper
+    id: "https://doi.org/10.1016/j.dam.2019.02.003"
+    location: "Theorems 1.2 and 1.3 in the authors' manuscript"
+    relationship: background
+
+status:
+  scope: >-
+    All twenty-four public targets are proved. The proof library begins
+    with the weighted game. The literature discussion, numerical examples,
+    test program and open questions are outside the target statements.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      prompting_notes: >-
+        The director requested new mathematical research, verified proofs,
+        manuscripts and dissemination. Codex selected the research questions.
+      tool_setup: >-
+        Literature searches, exact dynamic programs in Python, Lean 4,
+        Mathlib, Lake, local kernel replay and LaTeX.
+  notes: >-
+    Manas Agarwal directed this project. OpenAI Codex developed the arguments,
+    wrote the code and formal proofs and drafted the manuscript. Challenge.lean
+    has twenty-four intentional placeholders outside the solution library.
+
+fidelity:
+  divergences: >-
+    A finite position carries a parent map with a rank witness. The parent
+    is missing or fixed at a root. Free sets are independent for the
+    undirected graph of nontrivial parent edges. Value records both sides
+    of the recurrence after subtracting one charge per vertex. Universal
+    affine bounds quantify over small vertex types. Sharpness is proved
+    using finite inequalities instead of limits. The binary construction
+    uses addresses consisting of a list of bits and an endpoint.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Codex checked the types in separate Lean sessions, audited axioms,
+    compared the targets with the manuscript, and ran finite checks.
+    No independent human assessment is claimed.
+
+alignment:
+  namespace: "Grove"
+  statements:
+    - {source: "Existence of the game value in excess of the total weight", lean: "Grove.has_value", module: "Grove.Value", status: "proved"}
+    - {source: "Uniqueness of the game value", lean: "Grove.unique_value", module: "Grove.Value", status: "proved"}
+    - {source: "Specification of the chosen excess by the max-min recurrence", lean: "Grove.value", module: "Grove.Game", status: "proved"}
+    - {source: "Monotonicity under inclusion of positions", lean: "Grove.mono_game", module: "Grove.Game", status: "proved"}
+    - {source: "Superadditivity on disjoint positions", lean: "Grove.serial", module: "Grove.Pair", status: "proved"}
+    - {source: "Restoration of a set of roots", lean: "Grove.peel", module: "Grove.Peel", status: "proved"}
+    - {source: "The total weight minus root weight bound", lean: "Grove.baseline", module: "Grove.Bound", status: "proved"}
+    - {source: "The corrected bound for a root of the quadratic", lean: "Grove.corrected", module: "Grove.Bound", status: "proved"}
+    - {source: "Upper bound on the shortfall by marking a star", lean: "Grove.star_play", module: "Grove.Optimal", status: "proved"}
+    - {source: "Lower bound on the shortfall from local violations", lean: "Grove.stability", module: "Grove.Stability", status: "proved"}
+    - {source: "Equality characterized by coverage of two generations", lean: "Grove.saturation", module: "Grove.Optimal", status: "proved"}
+    - {source: "A downward correction keeping every root fixed", lean: "Grove.repair", module: "Grove.Repair", status: "proved"}
+    - {source: "Necessary cost of every downward correction", lean: "Grove.cost_lower", module: "Grove.Repair", status: "proved"}
+    - {source: "Finite Fibonacci bound at equality", lean: "Grove.finite_bound", module: "Grove.Levels", status: "proved"}
+    - {source: "Finite Fibonacci bound with two error terms", lean: "Grove.near_bound", module: "Grove.Results", status: "proved"}
+    - {source: "Realization by weighted paths for each order", lean: "Grove.fib_path", module: "Grove.Path", status: "proved"}
+    - {source: "The explicit smaller root satisfies all required conditions", lean: "Grove.golden_ratio", module: "Grove.Formula", status: "proved"}
+    - {source: "Universal bound with an explicit radical", lean: "Grove.main_bound", module: "Grove.Formula", status: "proved"}
+    - {source: "Best coefficient of twice the total weight minus the root weight", lean: "Grove.sharp_coefficient", module: "Grove.Formula", status: "proved"}
+    - {source: "Admissible affine bounds above the coefficient threshold", lean: "Grove.affine_criterion", module: "Grove.Affine", status: "proved"}
+    - {source: "A sequence of subcubic trees with a strategy that marks edges", lean: "Grove.binary_trees", module: "Grove.Binary", status: "proved"}
+    - {source: "Necessary lower bound on the coefficient of total weight", lean: "Grove.uncorrected", module: "Grove.Binary", status: "proved"}
+    - {source: "Lower bound of four on any uniform stability factor", lean: "Grove.factor_obstruction", module: "Grove.Results", status: "proved"}
+    - {source: "Implication of a stability factor for the uncorrected bound", lean: "Grove.factor_implies_bound", module: "Grove.Extension", status: "proved"}
+
+acknowledgements: "Lean and Mathlib"
